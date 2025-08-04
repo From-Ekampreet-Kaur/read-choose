@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>You Win! - Read&Choose</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      background-image: url('/assets/bgimg.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.85);
+      padding: 50px;
+      border-radius: 15px;
+      display: inline-block;
+      box-shadow: 0px 0px 20px crimson;
+    }
+
+    h1 {
+      font-size: 50px;
+      color: crimson;
+      text-shadow: 2px 2px 10px black;
+    }
+
+    p {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+
+    .btn-custom {
+      background-color: crimson;
+      color: white;
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .btn-custom:hover {
+      background-color: #a30000;
+    }
+  </style>
+</head>
+<body>
+  <%- include("components/navbar") %>
+
+  <div class="overlay">
+    <h1>🎉 Congratulations! 🎉</h1>
+    <p>You have survived the night and uncovered the truth.</p>
+    <p>But remember... every ending hides a new beginning.</p>
+
+    <a href="/" class="btn btn-custom">Play Again</a>
+    <a href="/logout" class="btn btn-outline-light ms-3">Logout</a>
+  </div>
+
+  <%- include("components/footer") %>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0c0c0c;
+    color: #f3f3f3;
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
+  }
+  .navbar {
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.5px;
+    padding: 0.6rem 1.5rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.5rem;
+  }
+
+  .navbar-nav .nav-item {
+    margin-left: 1rem;
+  }
+
+  .nav-link {
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-link i {
+    margin-right: 0.4rem;
+  }
+
+  @media (max-width: 768px) {
+    .navbar-nav .nav-item {
+      margin-left: 0;
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold text-danger" href="/">Read&Choose</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link text-white" href="/"> Home</a></li>
+        <!-- <li class="nav-item"><a class="nav-link text-white" href="/chapter/1">📖 Story</a></li> -->
+        <li class="nav-item"><a class="nav-link text-white" href="/#about">About</a></li>
+         <% if (session.userId) { %>
+        <li class="nav-item">
+            <a class="nav-link text-danger" href="/logout">Logout</a>
+        </li>
+      <% } %>
+        <li class="nav-item"><a class="nav-link text-white" href="/#login">Login/Signup</a></li>
+        <li class="nav-item">
+          <a class="nav-link text-danger" href="#" onclick="toggleAudio(); return false;">Mute/Unmute</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 🔊 Background Audio -->
+<audio id="bgAudio" src="/assets/bgaudio.mp3" autoplay loop></audio>
+
+<script>
+  function toggleAudio() {
+    const audio = document.getElementById("bgAudio");
+    if (audio.played){
+      audio.played(0) ? audio.pause() : audio.play();
+    }
+  }
+</script>
