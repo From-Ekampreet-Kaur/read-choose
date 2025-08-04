@@ -187,6 +187,7 @@ app.get('/logout', (req, res) => {
 app.get('/chapter/:id', requireLogin, async (req, res) => {
     const chapterId = req.params.id;
     const chapter = storychapters[chapterId];
+
     if (!chapter) return res.redirect('/');
 
     const userProgress = await UserProgress.findOne({ userId: req.session.userId }) || { choicesMade: [] };
@@ -196,24 +197,35 @@ app.get('/chapter/:id', requireLogin, async (req, res) => {
         return choice.condition.every(c => userProgress.choicesMade.includes(c));
     });
 
+    // DEBUG: Confirm variables are being passed
+    console.log("Rendering chapter:", chapterId);
+
     res.render('chapters/chapter', {
+        chapterId: chapterId, // ✅ Make sure this is passed
         title: chapter.title,
         text: chapter.text,
         choices: filteredChoices
     });
 });
 
+
+
 // Handle Choices
 app.post('/choose', requireLogin, async (req, res) => {
     const { choiceText, nextChapter, addCondition } = req.body;
 
+    const updates = {
+        $addToSet: {
+            choicesMade: {
+                $each: [choiceText, ...(addCondition ? [addCondition] : [])]
+            }
+        },
+        $set: { currentChapter: nextChapter } // ✅ Must use $set here for normal fields
+    };
+
     await UserProgress.findOneAndUpdate(
         { userId: req.session.userId },
-        {
-            $push: { choicesMade: choiceText },
-            ...(addCondition && { $addToSet: { choicesMade: addCondition } }),
-            currentChapter: nextChapter
-        },
+        updates,
         { new: true, upsert: true }
     );
 
