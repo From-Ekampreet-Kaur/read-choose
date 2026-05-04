@@ -11,24 +11,13 @@
 
   <%- include("./components/navbar") %>
 
+  <audio id="bgAudio" src="/assets/bgaudio.mp3" loop preload="auto"></audio>
+
   <%- typeof body !== 'undefined' ? body : '' %>
 
   <%- include("./components/footer") %>
 
-  <script>
-    function chooseRole(role) {
-      alert("You chose to play as: " + role);
-    }
-
-    function toggleAudio() {
-      const audio = document.getElementById("bgAudio");
-      if (audio.paused) {
-        audio.play();
-      } else {
-        audio.pause();
-      }
-    }
-  </script>
+  <script src="/js/audio.js" defer></script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </body>

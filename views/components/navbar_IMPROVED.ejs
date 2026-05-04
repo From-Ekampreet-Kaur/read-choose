@@ -1,0 +1,104 @@
+<nav class="navbar navbar-expand-lg navbar-dark" role="navigation" aria-label="Main navigation">
+    <div class="container-fluid">
+        <!-- Brand -->
+        <a class="navbar-brand" href="/">
+            <span style="color: #ff4d4d; font-weight: bold;">Read</span><span style="color: #fff;">&Choose</span>
+        </a>
+
+        <!-- Toggler Button for Mobile -->
+        <button 
+            class="navbar-toggler" 
+            type="button" 
+            data-bs-toggle="collapse" 
+            data-bs-target="#navbarContent"
+            aria-controls="navbarContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto">
+                <% if (session && session.userId) { %>
+                    <!-- Logged In Navigation -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/" aria-label="Home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" aria-label="Profile">
+                            <%= session.username || 'Profile' %>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout" aria-label="Logout">Logout</a>
+                    </li>
+                <% } else { %>
+                    <!-- Logged Out Navigation -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login" aria-label="Login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register" aria-label="Register">Register</a>
+                    </li>
+                <% } %>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .navbar {
+        background-color: #0c0c0c;
+        border-bottom: 2px solid #ff4d4d;
+        padding: 0.75rem 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .navbar-brand {
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .nav-link {
+        color: #e0e0e0 !important;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin-left: 1.5rem;
+        transition: color 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .nav-link:hover {
+        color: #ff4d4d !important;
+    }
+
+    .navbar-toggler {
+        border-color: #ff4d4d;
+    }
+
+    .navbar-toggler:focus {
+        outline: none;
+        box-shadow: 0 0 0 0.25rem rgba(255, 77, 77, 0.25);
+    }
+
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgb(255, 77, 77)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    @media (max-width: 991px) {
+        .nav-link {
+            margin-left: 0;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-link:last-child {
+            border-bottom: none;
+        }
+    }
+</style>

@@ -1,0 +1,81 @@
+<footer class="bg-dark border-top" role="contentinfo">
+    <div class="container-fluid py-4">
+        <div class="row">
+            <!-- About -->
+            <div class="col-md-4 mb-3">
+                <h5 style="color: #ff4d4d; text-transform: uppercase; font-weight: bold;">About</h5>
+                <p style="color: #aaa; font-size: 0.95rem;">
+                    Read & Choose is an interactive storytelling platform where your decisions shape the narrative. 
+                    Explore mysterious tales and uncover multiple endings.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-md-4 mb-3">
+                <h5 style="color: #ff4d4d; text-transform: uppercase; font-weight: bold;">Links</h5>
+                <ul style="list-style: none; padding: 0;">
+                    <li><a href="/" style="color: #aaa; text-decoration: none; transition: color 0.3s;">Home</a></li>
+                    <li><a href="/privacy" style="color: #aaa; text-decoration: none; transition: color 0.3s;">Privacy Policy</a></li>
+                    <li><a href="/terms" style="color: #aaa; text-decoration: none; transition: color 0.3s;">Terms & Conditions</a></li>
+                    <li><a href="/contact" style="color: #aaa; text-decoration: none; transition: color 0.3s;">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Follow -->
+            <div class="col-md-4 mb-3">
+                <h5 style="color: #ff4d4d; text-transform: uppercase; font-weight: bold;">Follow Us</h5>
+                <p style="color: #aaa;">
+                    <a href="#" style="color: #ff4d4d; text-decoration: none; margin-right: 1rem;">Twitter</a>
+                    <a href="#" style="color: #ff4d4d; text-decoration: none; margin-right: 1rem;">Discord</a>
+                    <a href="#" style="color: #ff4d4d; text-decoration: none;">GitHub</a>
+                </p>
+            </div>
+        </div>
+
+        <hr style="border-color: #333; margin: 2rem 0;">
+
+        <!-- Copyright -->
+        <div class="text-center">
+            <p style="color: #666; margin: 0; font-size: 0.9rem;">
+                &copy; <%= new Date().getFullYear() %> Read & Choose. All rights reserved.
+            </p>
+            <p style="color: #555; font-size: 0.85rem; margin-top: 0.5rem;">
+                Built with ❤️ using Node.js, Express, and MongoDB
+            </p>
+        </div>
+    </div>
+</footer>
+
+<style>
+    footer {
+        background-color: #0c0c0c;
+        border-top: 2px solid #ff4d4d;
+        color: #aaa;
+        padding: 2rem 1.5rem;
+        margin-top: 4rem;
+    }
+
+    footer h5 {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    footer ul li {
+        margin: 0.5rem 0;
+    }
+
+    footer a:hover {
+        color: #ff8888;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        footer {
+            padding: 1.5rem 1rem;
+        }
+
+        footer .col-md-4 {
+            text-align: center;
+        }
+    }
+</style>

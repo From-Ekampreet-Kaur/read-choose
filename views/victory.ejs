@@ -3,67 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>You Win! - Read&Choose</title>
+  <title>Victory - Read&Choose</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css">
   <style>
     body {
-      background-color: black;
-      color: white;
+      background-color: #000;
+      color: #fff;
       font-family: 'Segoe UI', Tahoma, sans-serif;
       text-align: center;
-      padding-top: 100px;
+      padding-top: 80px;
+      min-height: 100vh;
       background-image: url('/assets/bgimg.jpg');
       background-size: cover;
       background-position: center;
+      background-attachment: fixed;
     }
 
-    .overlay {
-      background: rgba(0, 0, 0, 0.85);
-      padding: 50px;
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: -1;
+    }
+
+    .victory-container {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(20, 20, 20, 0.95);
+      padding: 60px 40px;
       border-radius: 15px;
-      display: inline-block;
-      box-shadow: 0px 0px 20px crimson;
+      box-shadow: 0 0 30px rgba(220, 20, 60, 0.6);
+      border: 2px solid crimson;
+      animation: glow 2s ease-in-out infinite;
     }
 
-    h1 {
-      font-size: 50px;
-      color: crimson;
-      text-shadow: 2px 2px 10px black;
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 30px rgba(220, 20, 60, 0.6); }
+      50% { box-shadow: 0 0 50px rgba(220, 20, 60, 0.9); }
     }
 
-    p {
-      font-size: 20px;
-      margin: 20px 0;
+    .victory-title {
+      font-size: 60px;
+      color: #ff6b6b;
+      text-shadow: 3px 3px 15px rgba(255, 0, 0, 0.7);
+      margin-bottom: 30px;
+      letter-spacing: 2px;
     }
 
-    .btn-custom {
+    .victory-subtitle {
+      font-size: 24px;
+      color: #ffa07a;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .victory-text {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #ddd;
+      margin-bottom: 20px;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-left: 4px solid crimson;
+      border-radius: 8px;
+    }
+
+    .victory-text p {
+      margin: 10px 0;
+    }
+
+    .victory-buttons {
+      margin-top: 50px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-victory {
       background-color: crimson;
       color: white;
-      padding: 12px 25px;
+      padding: 14px 35px;
       font-size: 18px;
       border: none;
       border-radius: 8px;
-      transition: 0.3s ease;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
     }
 
-    .btn-custom:hover {
-      background-color: #a30000;
+    .btn-victory:hover {
+      background-color: #ff1a1a;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(220, 20, 60, 0.5);
+      color: white;
+    }
+
+    .btn-secondary-custom {
+      background-color: transparent;
+      color: #ddd;
+      border: 2px solid #ddd;
+      padding: 14px 35px;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-secondary-custom:hover {
+      background-color: #ddd;
+      color: #000;
+      transform: translateY(-3px);
+    }
+
+    .epilogue {
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(220, 20, 60, 0.1);
+      border-radius: 8px;
+      border-left: 4px solid crimson;
+      font-style: italic;
+      color: #ffa07a;
     }
   </style>
 </head>
 <body>
   <%- include("components/navbar") %>
 
-  <div class="overlay">
-    <h1>🎉 Congratulations! 🎉</h1>
-    <p>You have survived the night and uncovered the truth.</p>
-    <p>But remember... every ending hides a new beginning.</p>
+  <div class="victory-container">
+    <div class="victory-title">🎉 VICTORY 🎉</div>
+    
+    <div class="victory-subtitle">You have survived the night...</div>
 
-    <a href="/" class="btn btn-custom">Play Again</a>
-    <a href="/logout" class="btn btn-outline-light ms-3">Logout</a>
+    <div class="victory-text">
+      <p>The truth is finally exposed. Mehra's confession echoes through the halls of Devgarh College. The media descends, investigations begin, and the ledger's secrets spill into the open.</p>
+      
+      <p>Arjun Kapoor's memory has been restored to the world. He is no longer erased. His story, his life, his death—all permanent now in the collective consciousness of the town.</p>
+      
+      <p>The Khooni Chaand has set. The red moon fades as dawn breaks over the college quad. And somewhere in the silence, perhaps, Arjun's spirit finds peace knowing someone remembered. Someone refused to let the truth vanish.</p>
+      
+      <p><strong>Your choices mattered. The ending you reached is the one you earned.</strong></p>
+    </div>
+
+    <div class="epilogue">
+      "In a world where memory can be erased, to remember is to resist. To speak is to defy. To uncover truth is to defeat the darkness."
+    </div>
+
+    <div class="victory-buttons">
+      <a href="/" class="btn btn-victory">Play Again</a>
+      <a href="/logout" class="btn btn-secondary-custom">Logout</a>
+    </div>
   </div>
 
   <%- include("components/footer") %>
+  <script src="/js/audio.js" defer></script>
 </body>
 </html>

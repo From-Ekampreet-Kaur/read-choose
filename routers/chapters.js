@@ -11,7 +11,8 @@ router.get('/:chapterId', async (req, res) => {
     return res.redirect('/login');
   }
 
-  const chapterId = parseInt(req.params.chapterId);
+  console.log('[CHAPTERS_ROUTER] req.params.chapterId =', req.params.chapterId, 'type =', typeof req.params.chapterId);
+  const chapterId = Number.parseInt(req.params.chapterId, 10);
   const progress = await UserProgress.findOne({ userId });
 
   if (!progress || chapterId > progress.currentChapter) {
@@ -20,11 +21,19 @@ router.get('/:chapterId', async (req, res) => {
     });
   }
 
-  const chapter = await Chapter.findOne({ id: chapterId });
+  const chapter = await Chapter.findOne({
+    $or: [{ chapterId }, { number: chapterId }]
+  });
   if (!chapter) {
     return res.status(404).send('Chapter not found');
   }
 
-  res.render('chapters/chapter', { chapter });
+  res.render('chapters/chapter', {
+    title: chapter.title,
+    chapter,
+    chapterId,
+    text: chapter.text || (chapter.content ? [chapter.content] : []),
+    choices: chapter.choices || []
+  });
 });
 module.exports = router;
